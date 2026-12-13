@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>數圓圈</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>數圓圈</h1>
+    <p>數一數畫面上的圓，選出正確答案！</p>
+  </header>
+
+  <main id="app">
+    <section id="p5-area" class="card" aria-labelledby="p5-title">
+      <div class="canvas-title-row">
+        <h2 id="p5-title">數一數有幾個圓</h2>
+        <div id="quiz-controls">
+          <label class="auto-next-control" for="auto-next-toggle">
+            <input id="auto-next-toggle" type="checkbox" role="switch" checked>
+            <span>自動下一題</span>
+          </label>
+        </div>
+      </div>
+      <p id="question-progress" class="question-progress" aria-live="polite"></p>
+      <div id="canvas-stage">
+        <div id="p5-canvas" aria-label="數圓圈畫布"></div>
+        <div id="canvas-controls" aria-label="題目操作">
+          <button id="show-answer-button" class="canvas-action-button" type="button">看解答</button>
+          <button id="retry-question-button" class="canvas-action-button" type="button" disabled>重答</button>
+          <button id="next-question-button" class="canvas-action-button" type="button" disabled>下一題</button>
+          <button id="restart-quiz-button" class="canvas-action-button" type="button" aria-label="清除作答紀錄並重新開始" title="清除作答紀錄並重新開始" hidden>重新開始</button>
+        </div>
+      </div>
+      <div class="record-export-controls">
+        <button id="export-records-button" class="canvas-action-button" type="button" disabled>
+          匯出作答紀錄（CSV）
+        </button>
+        <p id="export-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <p id="quiz-feedback" role="status" aria-live="polite"></p>
+
+    <section id="h5p-area" class="card" aria-labelledby="h5p-title">
+      <h2 id="h5p-title">選擇答案</h2>
+      <div id="h5p-container">
+        <p>H5P 題目載入中……</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="lib/p5.min.js"></script>
+  <script src="h5p-player/main.bundle.js"></script>
+  <script src="bridge.js"></script>
+  <script>
+    window.h5pReady = window.initializeCircleQuiz();
+  </script>
+  <script src="sketch.js"></script>
+</body>
+</html>
